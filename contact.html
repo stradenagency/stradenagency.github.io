@@ -26,6 +26,7 @@
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="straden-lead-endpoint" content="https://api.straden.ca">
   <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.straden.ca/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://www.straden.ca/contact"}]}]}</script>
 </head>
 <body class="page-contact">
   <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -47,8 +48,9 @@
         <a href="/#real-work">Real work</a>
         <a href="/about">About</a>
         <a href="/#questions">Questions</a>
+        <a href="/answers" class="nav-phone-only">Answers</a>
       </nav>
-      <a class="nav-audit" href="/audit" data-track="mini_audit_click" data-track-location="header"><span class="nav-free">Free</span>3-min Mini Audit</a><a class="nav-cta nav-start" href="https://calendar.app.google/kBcDhYi7tCNre9oV9" target="_blank" rel="noopener" data-track="book_call_click" data-track-location="header">Book a call <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+      <a class="nav-cta nav-start" href="/start" data-track="ready_to_grow_click" data-track-location="header">I'm ready to grow <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
       <button type="button" class="menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
     </div>
   </header>
@@ -69,7 +71,7 @@
           <p class="form-intro">You don't need to know which agent you need. Describe what your team keeps chasing, checking or moving by hand.</p>
           <form class="contact-form" id="contactForm" novalidate>
             <div class="audit-result-context" id="auditResultContext" hidden>
-              <span>Your Mini Audit result</span>
+              <span>Your Leverage Map</span>
               <strong id="auditResultTitle"></strong>
               <p>Your result is included with this form, so you will not need to repeat the same information.</p>
             </div>
@@ -84,26 +86,26 @@
             <div class="form-trap" aria-hidden="true"><label for="contact-website">Leave this field empty</label><input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off"></div>
             <p class="field-error" id="formError" role="alert"></p>
             <button type="submit" class="button button-primary form-submit" id="contactSubmit">Send to Straden <svg aria-hidden="true"><use href="#icon-arrow"/></svg></button>
-            <p class="form-note">If the form can't be sent, a prepared email opens instead. You can also contact <a href="mailto:hello@straden.ca">hello@straden.ca</a> directly, or <a href="https://calendar.app.google/kBcDhYi7tCNre9oV9" target="_blank" rel="noopener" data-track="book_call_click" data-track-location="contact:audit-section">book a call</a>.</p>
+            <p class="form-note">If the form can't be sent, a prepared email opens instead. You can also contact <a href="mailto:hello@straden.ca">hello@straden.ca</a> directly, or <a href="/booking" data-track="book_call_click" data-track-location="contact:form-note">book a call</a>.</p>
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
           </form>
         </div>
         <div class="audit-side">
           <div class="audit-side-card audit-side-dark">
             <span class="audit-side-title">Rather talk it through?</span>
-            <p>Book a call and bring the problem as you see it. No prep needed.</p>
-            <a class="button button-light" href="https://calendar.app.google/kBcDhYi7tCNre9oV9" target="_blank" rel="noopener" data-track="book_call_click" data-track-location="contact:audit-section">Book a call <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            <p>Book call one: 60 minutes on the function that hurts most. Bring the problem as you see it. No prep needed.</p>
+            <a class="button button-light" href="/booking" data-track="book_call_click" data-track-location="contact:audit-section">Book a call <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
           </div>
           <div class="audit-side-card">
             <span class="audit-side-title">Not ready to talk?</span>
-            <p>Take the free 3-minute Mini Audit. It finds your biggest source of drag and the first agent worth considering.</p>
-            <a class="text-link" href="/audit" data-track="mini_audit_click" data-track-location="contact:audit-section">Take the Mini Audit <span aria-hidden="true">→</span></a>
+            <p>Get your custom Leverage Map. Find the function hurting your business most, and what it's costing you.</p>
+            <a class="text-link" href="/audit" data-track="leverage_map_click" data-track-location="contact:audit-section">Get my custom leverage map <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="shell footer-main"><div><a href="/" class="brand" aria-label="Straden home"><span class="brand-word">STRADEN</span><span class="brand-dot" aria-hidden="true"></span></a><p>Leverage, built. Productivity, gained.</p></div><div class="footer-nav"><a href="/#system">What we build</a><a href="/#real-work">Real work</a><a href="/about">About</a><a href="/audit">Mini Audit</a><a href="/contact">Contact</a><a href="/integration">Integration</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div></div><div class="shell footer-bottom"><span>© Straden</span><span>You get the leverage and productivity from AI. We handle the rest.</span></div></footer>
+  <footer class="site-footer"><div class="shell footer-main"><div><a href="/" class="brand" aria-label="Straden home"><span class="brand-word">STRADEN</span><span class="brand-dot" aria-hidden="true"></span></a><p>Leverage, built. Productivity, gained.</p></div><div class="footer-nav"><a href="/#system">What we build</a><a href="/#real-work">Real work</a><a href="/about">About</a><a href="/answers">Answers</a><a href="/audit">Leverage Map</a><a href="/contact">Contact</a><a href="/integration">Integration</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div></div><div class="shell footer-bottom"><span>© Straden</span><span>AI implementation for trades, contractors, AEC and project firms, from first lead to final payment.</span></div></footer>
   <script src="assets/js/analytics.js" defer></script>
   <script src="script.js" defer></script>
   <script src="assets/js/lead-client.js" defer></script>

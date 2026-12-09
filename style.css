@@ -1,12 +1,12 @@
 /* Straden website stylesheet (production).
    Built 2026-10-09 (HQ 688) from the accepted round 17 homepage,
-   6. Website/concept-comparison/new-direction-brand-aligned-round17/style.css.
+   company/departments/marketing/website/concept-comparison/new-direction-brand-aligned-round17/style.css.
    That file stacked 17 rounds of changes; dead rules and overridden declarations were removed
    and the rest kept in their original order, so the cascade is unchanged. Each later block
    refines the ones before it. Verified against the frozen round 17 by comparing every element's
    computed style in every interactive state at 320, 390, 768, 1024 and 1440px.
    The Pages section at the end (About, Mini Audit, Privacy, Terms, Contact, 404) comes from the round 21
-   concept pages.css, merged the same way. Design rules: 6. Website/DESIGN.md. Tokens: tokens.css / tokens.json.
+   concept pages.css, merged the same way. Design rules: company/departments/marketing/website/DESIGN.md. Tokens: tokens.css / tokens.json.
    Fonts are self-hosted (SIL Open Font License, assets/fonts/). */
 
 @font-face {
@@ -939,33 +939,6 @@ h3 {
   letter-spacing: -.02em;
   margin-top: 24px;
 }
-.cc-dot {
-  color: #E07A45;
-}
-.cc-status {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: auto;
-  padding-top: 18px;
-  font-size: 13px;
-  font-weight: 700;
-}
-.cc-status {
-  color: #b6dcce;
-}
-.cc-status svg {
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
-}
-.cc-ring {
-  width: 11px;
-  height: 11px;
-  border: 2px solid currentColor;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
 .cc-syn {
   padding: 26px 30px 32px;
   flex: 1;
@@ -1356,9 +1329,6 @@ main .closing-inner h2 {
 }
 .proof-cases .cc-name {
   margin-top: 14px;
-}
-.proof-cases .cc-status {
-  margin-top: 18px;
 }
 .proof-cases .cc-syn {
   padding: 22px 26px 26px;
@@ -3573,21 +3543,6 @@ main .closing-inner h2 {
   color: #6B7280;
   margin-top: 4px;
 }
-.wr-tag {
-  font-size: 12px;
-  border-radius: 100px;
-  padding: 5px 11px;
-  white-space: nowrap;
-}
-.wr-done {
-  color: #2f7a5f;
-  background: #e3f5e9;
-}
-.wr-prog {
-  color: #5d6b74;
-  background: #f1eee9;
-  box-shadow: inset 0 0 0 1px #1b3a5c26;
-}
 .text-link {
   display: inline-block;
   margin-top: 22px;
@@ -5015,4 +4970,492 @@ select.form-input {
   color: #fff;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* HQ 652.23.2.1 Phase B + HQ 652.48 (7 Dec 2026): one header button, the hero note, the "Who we work with" strip,
+   the function cards in two groups (Win Work, Deliver Work), and the offer block's two doors. */
+.nav-shell .nav-cta.nav-start {
+  margin-left: auto;
+}
+.hero-copy-center>p.hero-note {
+  margin-top: 14px;
+  font-size: 14px;
+  color: #b9cdd2;
+}
+.who-strip {
+  background: #fff;
+  border-bottom: 1px solid #1b3a5c1f;
+}
+.who-inner {
+  display: flex;
+  align-items: baseline;
+  gap: 10px 28px;
+  padding: 22px 0;
+  flex-wrap: wrap;
+}
+.who-title {
+  font: 700 14px/1.4 "Plus Jakarta Sans",sans-serif;
+  color: #666C7A;
+  margin: 0;
+  white-space: nowrap;
+}
+.who-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--navy);
+}
+.who-list li:not(:last-child)::after {
+  content: "·";
+  margin: 0 12px;
+  color: #8a96a0;
+}
+.build-layout .fn-groups {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: minmax(0,3fr) minmax(0,4fr);
+  gap: 12px 24px;
+}
+.fn-group-title {
+  font: 700 13px/1.3 "Plus Jakarta Sans",sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #666C7A;
+  margin: 0 0 10px;
+}
+.build-layout .fn-groups .fn-grid {
+  grid-column: auto;
+  grid-row: auto;
+}
+.build-layout .fn-groups .fn-grid-3 {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+.build-layout .fn-groups .fn-grid-4 {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+}
+@media (max-width:1100px) {
+  .build-layout .fn-groups {
+    grid-column: 1;
+    grid-row: auto;
+    grid-template-columns: minmax(0,1fr);
+    gap: 24px;
+    order: 1;
+  }
+}
+@media (max-width:860px) {
+  .build-layout .fn-groups .fn-grid {
+    display: flex;
+  }
+}
+.offer-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  margin-top: 30px;
+}
+.offer-intro .offer-actions .button,
+.offer-intro .offer-actions .text-link {
+  margin-top: 0;
+}
+@media (max-width:640px) {
+  .who-inner {
+    padding: 18px 0;
+  }
+  .who-list {
+    font-size: 14px;
+  }
+  .offer-actions {
+    margin-top: 24px;
+  }
+}
+/* The longer "Get my custom leverage map" label wraps on the narrowest phones instead of widening the page. */
+@media (max-width:420px) {
+  .build-cta .button {
+    white-space: normal;
+    max-width: 100%;
+    text-align: center;
+  }
+}
+.gc-contact {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.gc-contact legend {
+  padding: 0;
+  margin-top: 26px;
+  font-weight: 700;
+}
+/* The growth-call page's list sits on the dark side card, which no page used for a list before. */
+.audit-side-dark li {
+  color: #c9d7dc;
+}
+/* HQ 652.23.2.1 · 8 Dec: Jamal's padding feedback. 9 Dec: who-we-work-with back as the banner under the hero. Wider hero measure (headline and subline on two lines), function cards in full-width rows. */
+.hero-demo{padding:120px 0 56px}
+.hero-copy-center{max-width:1100px}
+.hero .hero-copy-center h1{max-width:1060px}
+.hero-copy-center>p{max-width:860px}
+.hero-copy-center .hero-actions{margin-top:26px}
+.build-layout .fn-groups{grid-template-columns:minmax(0,1fr);gap:28px}
+.build-layout .fn-groups .fn-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.build-layout .fn-groups .fn-grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.build-layout .fn-groups .fn-card{min-height:0}
+@media (max-width:1100px){.build-layout .fn-groups .fn-grid-3,.build-layout .fn-groups .fn-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.hero .hero-copy-center h1{max-width:760px}.hero-copy-center>p{max-width:640px}}
+@media (max-width:640px){.hero-demo{padding:96px 0 44px}}
+.hero .hero-copy-center h1{text-wrap:balance}
+/* HQ 652.23.2.1 · 9 Dec responsiveness pass: touch targets at least 44px on phones and touch screens.
+   Underlined links keep their look; an invisible ::after widens the tap area instead. */
+@media (max-width:860px), (pointer:coarse) {
+  .menu-button { width: 44px; height: 44px; padding: 12px; flex: none; }
+  .demo-pause { width: 44px; height: 44px; }
+  .demo-tab, .wb-opt { min-height: 44px; }
+  .nav-cta.nav-start { min-height: 44px; }
+  .brand { min-height: 44px; display: inline-flex; align-items: center; }
+  .footer-nav { row-gap: 0; column-gap: 22px; }
+  .footer-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .legal-toc a { padding-top: 12px; padding-bottom: 12px; min-height: 44px; }
+  .sol-map-bar .sol-pause { width: 44px; height: 44px; }
+}
+@media (max-width:389px) {
+  .nav-shell { gap: 8px; }
+  .nav-cta.nav-start { padding-left: 12px; padding-right: 12px; min-width: 0; }
+  .nav-cta.nav-start svg { display: none; }
+  .cookie-decline { min-height: 44px; }
+  .fn-start, .text-link, .closing-actions > a:last-child, .booking-shell > a, .funnel-footer a { position: relative; }
+  .fn-start::after, .text-link::after, .closing-actions > a:last-child::after, .booking-shell > a::after, .funnel-footer a::after {
+    content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%);
+  }
+}
+/* The longer hero label (9 Dec) wraps into two even lines on phones. */
+.hero-kicker { text-wrap: balance; }
+/* --- Answer pages (HQ 652.23.2.1, 9 Dec): one buyer question per page, built by scripts/build-answer-pages.py --- */
+.answer-doors { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+.answer-hero .answer-doors .text-link { margin-top: 0; color: #fff; border-bottom-color: #ffffff80; }
+.answer-byline { margin: 22px 0 0; font-size: 13px; color: #9fb6c9; }
+.answer-body { background: #fff; color: var(--ink); padding: 72px 0 96px; }
+.answer-shell, .answer-hero .page-hero-inner { max-width: 860px; }
+.answer-body h2 { font: 600 28px/1.2 "Plus Jakarta Sans",sans-serif; letter-spacing: -.015em; color: var(--navy); margin: 56px 0 14px; }
+.answer-body h2:first-child { margin-top: 0; }
+.answer-body p { font-size: 17px; line-height: 1.7; color: #33454f; margin: 0 0 14px; max-width: 720px; }
+.answer-list { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 10px; }
+.answer-list li { position: relative; padding: 14px 16px 14px 40px; background: var(--paper); border-radius: 12px; font-size: 16px; line-height: 1.5; color: #33454f; }
+.answer-list li::before { content: ""; position: absolute; left: 18px; top: 22px; width: 8px; height: 8px; border-radius: 50%; background: var(--ember); }
+.aw { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 14px; margin: 6px 0 10px; }
+.aw-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; background: #fff; min-width: 0; }
+.aw-card p { font-size: 14px; line-height: 1.55; margin: 0 0 8px; }
+.aw-agent { background: var(--night); border-color: var(--night); color: #fff; }
+.aw-label { font-size: 12px !important; font-weight: 700; letter-spacing: .02em; color: var(--muted) !important; text-transform: uppercase; }
+.aw-agent .aw-label { color: #9fb6c9 !important; }
+.aw-from b { color: var(--ink); }
+.aw-badge { display: inline-block; font-size: 12px !important; font-weight: 700; color: var(--navy) !important; background: var(--mist); border-radius: 100px; padding: 3px 10px; }
+.aw-subject { font: 600 16px/1.35 "Plus Jakarta Sans",sans-serif !important; color: var(--ink) !important; }
+.aw-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.aw-steps li { display: flex; gap: 10px; align-items: baseline; font-size: 14px; line-height: 1.45; color: #dbe6ea; }
+.aw-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #3fae7a; transform: translateY(-1px); }
+.aw-approve { background: #ffffff14; border-radius: 10px; padding: 8px 10px; margin: 0 -10px; flex-wrap: wrap; }
+.aw-approve strong { color: #fff; }
+.aw-lines { list-style: none; margin: 4px 0 10px; padding: 0; }
+.aw-lines li { font-size: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); color: #33454f; }
+.aw-foot { font-weight: 700; color: #2f7d57 !important; }
+.aw-note { font-size: 13px !important; color: var(--muted) !important; }
+.answer-compare { display: grid; gap: 12px; }
+.answer-compare-row { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.answer-compare-row h3 { font: 600 18px/1.3 "Plus Jakarta Sans",sans-serif; color: var(--navy); margin: 0 0 6px; }
+.answer-compare-row p { margin: 0; font-size: 16px; }
+.answer-plan { margin: 0 0 16px; padding-left: 22px; display: grid; gap: 12px; font-size: 16px; line-height: 1.6; color: #33454f; }
+.answer-plan strong { color: var(--navy); }
+.answer-close { margin-top: 64px; padding: 34px; border-radius: 22px; background: var(--night); color: #fff; }
+.answer-close h2 { color: #fff; margin-top: 0; }
+.answer-close p { color: #c9d7dc; }
+.answer-close .text-link { margin-top: 0; color: #fff; border-bottom-color: #ffffff80; }
+.answer-more { margin-top: 28px !important; }
+.answer-more a { color: var(--navy); font-weight: 700; }
+.answer-hub { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.answer-hub a { display: block; padding: 20px 22px; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); transition: border-color .2s; }
+.answer-hub a:hover, .answer-hub a:focus-visible { border-color: var(--navy); }
+.answer-hub-q { display: block; font: 600 19px/1.35 "Plus Jakarta Sans",sans-serif; color: var(--navy); }
+.answer-hub-t { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
+@media (max-width:860px) {
+  .aw { grid-template-columns: 1fr; }
+  .answer-body { padding: 52px 0 72px; }
+  .answer-body h2 { font-size: 24px; }
+  .answer-close { padding: 26px 22px; }
+}
+@media (max-width:640px) {
+  .page-answer .page-hero h1 { font-size: 34px; }
+}
+/* HQ 652.23.2.1 · 9 Dec: Jamal's review comments. "Who we work with" is centred at every width (chips on phones, so no
+   separator dots dangle at line ends). Below the tablet breakpoint every section intro is one plain column with the
+   homepage's rhythm (eyebrow 14px, heading 16px, then 28px to its content), no leftover desktop widths, and the
+   "Pick where to start" cards stack instead of scrolling sideways (two columns on tablets, one on phones). */
+.who-inner {
+  justify-content: center;
+  text-align: center;
+}
+.who-list {
+  justify-content: center;
+}
+@media (max-width:860px) {
+  .who-inner {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .who-list {
+    gap: 8px;
+    font-size: 14px;
+  }
+  .who-list li {
+    padding: 5px 12px;
+    border: 1px solid #1b3a5c26;
+    border-radius: 999px;
+    background: #f7f5f1;
+  }
+  .who-list li:not(:last-child)::after {
+    content: none;
+  }
+  .solution-section .sol-stages {
+    max-width: none;
+  }
+  .solution-section .sol-copy h2,
+  .solution-section .sol-copy > p {
+    max-width: 640px;
+  }
+  .sol-map-bar span {
+    white-space: nowrap;
+  }
+  .sol-map-bar small {
+    padding-left: 12px;
+  }
+  .build-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .build-layout .build-copy > * {
+    align-self: stretch;
+  }
+  .build-layout .fn-icon {
+    margin-bottom: 0;
+  }
+  .build-copy > .r7-eyebrow {
+    margin: 0;
+  }
+  .build-copy > h2 {
+    margin: 14px 0 0;
+  }
+  .build-copy > p {
+    margin: 16px 0 0;
+    max-width: 640px;
+    font-size: 15px;
+  }
+  .build-layout .fn-groups {
+    order: 1;
+    margin-top: 28px;
+    gap: 24px;
+  }
+  .build-cta {
+    order: 2;
+    margin-top: 28px;
+  }
+  .build-layout .fn-grid,
+  .build-layout .fn-groups .fn-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+    overflow: visible;
+    scroll-snap-type: none;
+    margin: 0;
+    width: auto;
+    padding: 0 !important;
+  }
+  .build-layout .fn-card {
+    flex: none;
+    min-height: 0;
+    justify-content: flex-start;
+  }
+  .build-layout .fn-card h3 {
+    margin-top: 14px;
+  }
+  .build-layout .fn-start {
+    margin-top: 10px;
+  }
+}
+@media (max-width:640px) {
+  .build-layout .fn-grid,
+  .build-layout .fn-groups .fn-grid {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+@media (max-width:359px) {
+  .sol-map-bar {
+    padding-left: 16px;
+    padding-right: 14px;
+  }
+  .sol-map-bar small {
+    display: none;
+  }
+}
+/* HQ 652.23.2.1 · 9 Dec visual audit: the "How we reach you" group on the growth-call form gets the same space above
+   it as the other fields (a legend's own top margin is ignored); the leverage-map button in "Not sure which function"
+   stays on one line on phones; the answer pages' closing "More questions owners ask" reads as a link, not a heading. */
+.gc-contact {
+  margin-top: 26px;
+}
+.gc-contact legend {
+  margin-top: 0;
+}
+@media (max-width:420px) {
+  .build-cta .button {
+    width: 100%;
+    justify-content: center;
+    padding-left: 16px;
+    padding-right: 16px;
+    font-size: 15px;
+  }
+}
+.answer-more a {
+  text-decoration: none;
+  border-bottom: 1px solid #1b3a5c55;
+}
+.answer-more a::after {
+  content: " \2192";
+}
+/* Visual audit: the open phone menu lines up with the logo's left edge, and its button turns into a close (X) icon. */
+@media (max-width:860px) {
+  .menu-button span {
+    transition: transform .2s ease;
+  }
+  .menu-button[aria-expanded="true"] span:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+  .menu-button[aria-expanded="true"] span:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+}
+@media (max-width:640px) {
+  .nav-links {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .menu-button span {
+    transition: none;
+  }
+}
+/* Visual audit: below 860 px "Not sure which function" stacks heading, text and button instead of a 2+1 wrap. On tablets the three Win Work cards sit in one row of three instead of leaving a hole in a 2+1 grid. */
+@media (max-width:860px) {
+  .build-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .build-cta span {
+    min-width: 0;
+  }
+  .build-cta .button {
+    margin-top: 8px;
+  }
+}
+@media (min-width:641px) and (max-width:860px) {
+  .build-layout .fn-groups .fn-grid-3 {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+}
+/* Jamal's yes, 9 Dec 3:33 PM, to four audit changes. */
+/* 1. Desktop: the short paragraph beside "Pick where to start" and "Clients we work with" starts level with the heading. */
+@media (min-width:861px) {
+  .build-copy>h2,
+  .build-copy>p {
+    align-self: start;
+    margin-top: 30px;
+  }
+  .proof-heading {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    column-gap: 40px;
+    row-gap: 0;
+    align-items: start;
+  }
+  .proof-heading>div {
+    display: contents;
+  }
+  .proof-heading .section-tag {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+  .proof-heading h2 {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .proof-heading>p {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0;
+  }
+}
+/* 2. Answers sits in the phone menu; the desktop bar keeps its five links. */
+@media (min-width:861px) {
+  .nav-links .nav-phone-only {
+    display: none;
+  }
+}
+/* 3. The header stays at the top on every page, slim and dark once the page scrolls, so "I'm ready to grow" is always in reach. */
+.site-header {
+  position: fixed;
+  transition: background-color .2s ease, box-shadow .2s ease;
+}
+.site-header .nav-shell {
+  transition: height .2s ease;
+}
+.site-header.is-stuck {
+  background: #0a2231;
+  box-shadow: 0 6px 20px #0000002e;
+}
+.site-header.is-stuck .nav-shell {
+  height: 62px;
+  border-bottom-color: transparent;
+}
+html {
+  scroll-padding-top: 76px;
+}
+.early-access-section {
+  scroll-margin-top: 0;
+}
+.legal-toc {
+  top: 92px;
+}
+@media (max-width:860px) {
+  .site-header.is-stuck .nav-shell {
+    height: 56px;
+  }
+  .site-header.is-stuck .nav-links {
+    top: 56px;
+  }
+  html {
+    scroll-padding-top: 66px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .site-header,
+  .site-header .nav-shell {
+    transition: none;
+  }
+}
+/* 4. "Start here" always shows on the function boxes. */
+.fn-start {
+  opacity: 1;
+  transform: none;
 }

@@ -1,0 +1,45 @@
+# Straden
+
+> Straden is an AI implementation company. We put AI agents to work for trades, contractors, AEC and project firms, from the first lead to the final payment. Built and run for you.
+
+Straden builds and runs two systems:
+
+- Win Work answers your leads, follows up your pursuits and gets proposals and quotes out.
+- Deliver Work sets up each job or project, tracks it, reports on it and gets you paid.
+
+Start with the function that's costing you most, and add the rest when the first one works. Money and client actions wait for your approval.
+
+Pricing: plans start at C$2,000 a month. Your price depends on how many agents you run and your volume.
+
+Based in Toronto, Ontario, Canada. Serving firms across Canada and the United States.
+
+Who we work with: trades and contractors, architects, engineers, environmental consultants, construction managers, project management firms and owner's reps.
+
+How to start: a free 60-minute call to find the function that's costing you most, or a custom Leverage Map that finds the function hurting your business most and what it's costing you.
+
+## Pages
+
+- [Home](https://www.straden.ca/): what Straden builds, how you get one, client work and common questions
+- [About](https://www.straden.ca/about): why Straden exists, what we believe and how we work
+- [Free growth call](https://www.straden.ca/start): one free 60-minute call to find the function costing you most
+- [Leverage Map](https://www.straden.ca/audit): find the function hurting your business most, and what it's costing you
+- [Contact](https://www.straden.ca/contact): a person reads every message and replies personally
+
+## Answers
+
+- [Questions owners ask about AI agents](https://www.straden.ca/answers): the full list
+- [How do I stop losing leads that don't get a reply?](https://www.straden.ca/ai-lead-follow-up-for-contractors): AI lead follow-up for contractors
+- [Can AI write our bids and fee proposals?](https://www.straden.ca/ai-bid-and-proposal-drafting): AI bid and proposal drafting
+- [How do we stop signed work sitting before it starts?](https://www.straden.ca/ai-project-setup-for-aec-firms): Setting up won projects with AI
+- [How do we get paid faster without chasing?](https://www.straden.ca/ai-progress-billing-and-collections): AI for progress billing and collections
+- [Can AI write our reports after site visits?](https://www.straden.ca/ai-site-and-inspection-reports): AI site and inspection reports
+- [What can AI do for an engineering firm?](https://www.straden.ca/ai-for-engineering-firms): AI agents for engineering firms
+- [What can AI do for an architecture firm?](https://www.straden.ca/ai-for-architecture-firms): AI agents for architecture firms
+- [What can AI do for a specialty contractor?](https://www.straden.ca/ai-for-specialty-contractors): AI agents for specialty contractors
+- [What do we get from Straden?](https://www.straden.ca/operational-leverage-plan): The Operational Leverage Plan
+
+## Optional
+
+- [Privacy Policy](https://www.straden.ca/privacy)
+- [Terms of Use](https://www.straden.ca/terms)
+- Email: hello@straden.ca

@@ -139,12 +139,15 @@ let focusHeading = false;
 // Contact details are asked for at the end, before the full result (Jamal, 9 Oct). The visitor sees a teaser,
 // then gives work email, company and phone to unlock the rest. The unlock saves a mini_audit lead through
 // assets/js/lead-client.js (lead-capture/LEAD-EVENT-CONTRACT.md); the result shows whether or not it saved.
-// HQ 652.47 (Jamal, 28 Oct): no call to book. The gate's one optional, unticked box adds the visitor to the
-// early-access waitlist (assets/js/waitlist-client.js), with the lane set from the type of business in question 1.
-// Nothing joins the waitlist without the tick; the lead itself saves either way.
-const gate = { unlocked: false, email: "", company: "", phone: "", consent: false, form: null, emailQueued: false, waitlist: "none", round: 0 };
+// HQ 652.23.2.1 + HQ 652.48 (Jamal, 7 Dec 2026): the Mini Audit is now "your custom Leverage Map", and its result ends
+// with the growth call (call one) instead of the early-access waitlist, which comes off the audit. The saved lead's
+// booking key goes to /booking in this tab's sessionStorage (never in the URL), as in HQ 652.1, so a booked call lands
+// on the lead. assets/js/waitlist-client.js still supplies question 1's list of business types; nothing joins the
+// waitlist from here.
+const gate = { unlocked: false, email: "", company: "", phone: "", consent: false, form: null, emailQueued: false, bookingKey: null, round: 0 };
 const WAITLIST = window.StradenWaitlist || null;
-const CONSENT_TEXT = WAITLIST ? WAITLIST.CONSENT.mini_audit : "";
+const CONSENT_TEXT = "";
+const BOOKING_CONTEXT_KEY = "stradenBookingContextV1";
 
 function escapeHtml(value) {
   return String(value || "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[char]);
@@ -459,7 +462,7 @@ function renderResults() {
   const bars = report.scorecard.map(row => `<li class="${row.top ? "is-top" : ""}"><span class="sc-label">${e(row.label)}</span><span class="sc-bar"><i style="width:${Math.max(6, Math.round((row.points / 3) * 100))}%"></i></span><span class="sc-level">${e(row.level)}</span></li>`).join("");
   const steps = report.plan.map(step => `<li class="plan-${step.who}"><span class="plan-who">${step.who === "you" ? "You" : "Agent"}</span><span>${e(step.text)}</span></li>`).join("");
   return `<div class="result-view res">
-    <div class="eyebrow">Your Mini Audit</div>
+    <div class="eyebrow">Your custom Leverage Map</div>
     <h2 class="result-category" tabindex="-1" data-step-heading>${e(report.headline)}</h2>
     <p class="result-lead">Here is what it's costing, what an agent would do about it, and what you can fix this week. <span id="resCopy"${gate.emailQueued ? "" : " hidden"}>A copy is on its way to <strong>${e(gate.email)}</strong>.</span></p>
 
@@ -499,32 +502,26 @@ function renderResults() {
       <ol class="wins-list">${report.wins.map(w => `<li>${e(w)}</li>`).join("")}</ol>
     </section>
 
-    <section class="res-waitlist" id="resWaitlist" aria-label="Early access">${waitlistEnding()}</section>
+    <section class="res-waitlist" id="resNext" aria-label="Your next step">${nextStepEnding(result)}</section>
   </div>`;
 }
 
-// HQ 652.47: the end of the audit explains the funnel. DRAFT wording ("limited number of clients", the app line)
-// waits on Jamal's yes at preview. The joined state appears only after the waitlist confirms the save.
-function waitlistEnding() {
-  const why = "Straden is taking on a limited number of clients right now while we develop our product and its client app.";
-  const leave = 'You can unsubscribe at any time: reply \u201cunsubscribe\u201d to any email from us, or write to <a href="mailto:hello@straden.ca">hello@straden.ca</a>.';
-  const retake = '<button type="button" class="results-secondary-link" onclick="restartAudit()">Retake the Mini Audit</button>';
-  const join = '<a class="btn btn-cta result-cta" href="/#early-access" onclick="track(\'audit_early_access_click\')">Get early access</a>';
-  if (gate.waitlist === "saved") {
-    return `<h3>You're on the early-access waitlist.</h3><p>${why} By completing this audit, you've joined the waitlist to gain early access. We'll email you as access opens.</p><p>${leave}</p><div class="res-next-actions">${retake}</div>`;
-  }
-  if (gate.waitlist === "pending") {
-    return `<h3>Adding you to the early-access waitlist…</h3><p>${why}</p><div class="res-next-actions">${retake}</div>`;
-  }
-  if (gate.waitlist === "failed") {
-    return `<h3>We couldn't add you to the waitlist just now.</h3><p>${why} Your result is safe on this page. You can join the early-access waitlist from the home page.</p><div class="res-next-actions">${join}${retake}</div>`;
-  }
-  return `<h3>Want early access?</h3><p>${why} You didn't ask to join the waitlist, so we won't email you about it. You can join any time.</p><div class="res-next-actions">${join}${retake}</div>`;
+// U-02 (Jamal, 7 Dec 2026): the map ends with the growth call. {function} is the function the visitor named in question 3.
+function nextStepEnding(result) {
+  const area = escapeHtml(result.messiestAreaLabel);
+  const retake = '<button type="button" class="results-secondary-link" onclick="restartAudit()">Retake the Leverage Map</button>';
+  const book = '<a class="btn btn-cta result-cta" href="/booking" onclick="bookGrowthCall()">Book my growth call</a>';
+  return `<h3>Your map: ${area} is holding you back most.</h3><p>That's where your Operational Leverage Plan would start. Book a free 60-minute call and we'll put a real number on it and show you the first agent.</p><div class="res-next-actions">${book}${retake}</div>`;
 }
 
-function showWaitlistEnding() {
-  const box = document.getElementById("resWaitlist");
-  if (box) box.innerHTML = waitlistEnding();
+// Hands the saved lead's booking key to /booking (HQ 652.1's handoff), then lets the link navigate in this tab.
+function bookGrowthCall() {
+  track("audit_book_call_click", { tier: computeResult().lead.tier });
+  if (!gate.bookingKey) return;
+  try {
+    const source = window.StradenLeads ? window.StradenLeads.attribution() : {};
+    sessionStorage.setItem(BOOKING_CONTEXT_KEY, JSON.stringify({ bookingKey: gate.bookingKey, source }));
+  } catch (error) { /* booking still works without the key */ }
 }
 
 // The assessment "writes in" after a short pause. It is the writeAssessment() template (Jamal, 9 Oct: templates
@@ -542,7 +539,7 @@ function revealAssessment() {
 function restartAudit() {
   track("audit_restart");
   lastScreen = "";
-  Object.assign(gate, { unlocked: false, form: null, emailQueued: false, waitlist: "none", round: gate.round + 1 });
+  Object.assign(gate, { unlocked: false, form: null, emailQueued: false, bookingKey: null, round: gate.round + 1 });
   Object.assign(state, { step: 0, firstName: "", businessCategory: "", businessType: "", teamSize: null, messiestArea: null, statusChasing: null, stuckHandoffs: null, informalCoordination: null, ownerDependence: null, hoursLost: null, hourlyCost: "", consequence: null, urgency: null, workflows: "" });
   render();
 }
@@ -587,12 +584,10 @@ function renderGate() {
         <div><label class="audit-v2-label" for="gateCompany">Company</label><input id="gateCompany" type="text" autocomplete="organization" required value="${escapeHtml(gate.company)}" placeholder="Company name" oninput="updateGate('company', this.value)"></div>
         <div><label class="audit-v2-label" for="gatePhone">Phone</label><input id="gatePhone" type="text" inputmode="tel" maxlength="32" autocomplete="tel" required value="${escapeHtml(gate.phone)}" placeholder="Best number to reach you" oninput="updateGate('phone', this.value)"></div>
       </div>
-      ${WAITLIST ? `<p class="gate-waitlist-note"><strong>Early access.</strong> Straden is taking on a limited number of clients right now while we develop our product and its client app. Tick the box to join the early-access waitlist with this audit. It's optional: your full result shows either way.</p>
-      <label class="gate-consent ea-consent"><input type="checkbox" id="gateConsent" ${gate.consent ? "checked" : ""} onchange="updateGate('consent', this.checked)"> <span>${CONSENT_TEXT}</span></label>` : ""}
       <div class="form-trap" aria-hidden="true"><label for="gateWebsite">Leave this field empty</label><input id="gateWebsite" type="text" tabindex="-1" autocomplete="off"></div>
       <p class="field-error" id="gateError" role="alert"></p>
       <div class="nav-row"><button type="button" class="btn btn-text" onclick="back()">Back</button><button type="button" class="btn btn-primary" onclick="submitGate(event)">Show my full result</button></div>
-      <p class="gate-note">We'll show your full result here and email you a copy. Your answers stay private. See our <a href="/privacy">Privacy Policy</a>${WAITLIST ? ` and the <a href="/delivery-waitlist/privacy" target="_blank" rel="noopener">waitlist privacy notice</a>. The waitlist is run by Straden, operated by Jamal Muckett-Sobers, 601-9 Valhalla Inn Road, Toronto, ON M9B 0B2, Canada · <a href="mailto:hello@straden.ca">hello@straden.ca</a>. To unsubscribe, reply \u201cunsubscribe\u201d to any email from us or write to hello@straden.ca` : ""}.</p>
+      <p class="gate-note">We'll show your full result here and email you a copy. Your answers stay private. See our <a href="/privacy">Privacy Policy</a>.</p>
     </form>
   </div>`;
 }
@@ -616,26 +611,10 @@ function submitGate(event) {
   gate.unlocked = true;
   const result = computeResult();
   track("audit_lead", { tier: result.lead.tier, band: result.band, team: result.teamSize, consent: !!gate.consent });
-  gate.waitlist = gate.consent && WAITLIST ? "pending" : "none";
   window.dispatchEvent(new CustomEvent("straden:mini-audit-lead", { detail: { contact: { firstName: result.firstName, email: gate.email, company: gate.company, phone: gate.phone, followUpConsent: gate.consent }, result } }));
   saveLead(result);
-  if (gate.waitlist === "pending") joinWaitlist(result);
   focusHeading = true;
   render();
-}
-
-// The opt-in joins the same waitlist as the lane pages. Only called when the box is ticked; the server refuses
-// a sign-up without consent too. "Other" sends the visitor's own description from question 1 as its free text.
-async function joinWaitlist(result) {
-  const round = gate.round;
-  const trap = document.getElementById("gateWebsite");
-  const fields = { name: result.firstName, email: gate.email, phone: gate.phone, source: "mini_audit", business_type: result.businessCategory, consent: gate.consent === true, website: trap ? trap.value : "" };
-  if (result.businessCategory === "other") fields.business_type_other = result.businessType.slice(0, 120);
-  const outcome = await WAITLIST.submit(fields);
-  if (gate.round !== round) return;  // the visitor restarted meanwhile
-  gate.waitlist = outcome.saved ? "saved" : "failed";
-  track("audit_waitlist_join", { saved: outcome.saved, business_type: result.businessCategory });
-  showWaitlistEnding();
 }
 
 // Saves the lead once per completed audit. The visitor sees the result straight away; the
@@ -658,6 +637,7 @@ async function saveLead(result) {
   if (!gate.form || gate.form.submissionId !== bookingSubmission) return;
   track("audit_lead_saved", { saved: outcome.saved, tier: result.lead.tier });
   if (!outcome.saved) return;
+  gate.bookingKey = outcome.bookingKey || null;
   gate.emailQueued = outcome.resultEmail === "queued";
   const copy = document.getElementById("resCopy");
   if (copy && gate.emailQueued) copy.hidden = false;

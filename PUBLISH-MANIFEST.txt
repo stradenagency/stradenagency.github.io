@@ -1,4 +1,4 @@
-Source: Straden working repository, commit 18e0b47e
+Source: Straden working repository, commit 7571b6590
 Target: pages
 Overlay: hq-652.39-public-waitlist
 
@@ -6,6 +6,16 @@ Overlay: hq-652.39-public-waitlist
 404.html
 CNAME
 about.html
+ai-bid-and-proposal-drafting.html
+ai-for-architecture-firms.html
+ai-for-engineering-firms.html
+ai-for-specialty-contractors.html
+ai-lead-follow-up-for-contractors.html
+ai-progress-billing-and-collections.html
+ai-project-setup-for-aec-firms.html
+ai-site-and-inspection-reports.html
+ai-vs-hiring-vs-automation.html
+answers.html
 assets/css/nav.css
 assets/css/responsive.css
 assets/css/site-shell.css
@@ -24,6 +34,7 @@ assets/js/booking-config.js
 assets/js/cal-booking.js
 assets/js/contact.js
 assets/js/early-access.js
+assets/js/growth-call.js
 assets/js/lead-client.js
 assets/js/nav.js
 assets/js/waitlist-client.js
@@ -61,13 +72,16 @@ delivery-waitlist/privacy.html
 delivery-waitlist/terms.html
 index.html
 integration.html
+llms.txt
 mission.html
+operational-leverage-plan.html
 privacy.html
 robots.txt
 script.js
 service-trades.html
 sitemap.xml
 specialty-contractors-consultants.html
+start.html
 style.css
 symtech-demo/index.html
 terms.html

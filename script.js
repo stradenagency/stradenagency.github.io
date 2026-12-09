@@ -8,6 +8,15 @@ menuButton.addEventListener('click', () => {
   // The links sit before the button in the page, so take keyboard focus into the menu when it opens.
   if (!isOpen) menu.querySelector('a').focus();
 });
+// Jamal 9 Dec 3:33 PM: the header stays at the top; once the page scrolls it turns slim and dark.
+(() => {
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+  const update = () => header.classList.toggle('is-stuck', window.scrollY > 8);
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+})();
+
 menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
   menu.classList.remove('is-open');
   menuButton.setAttribute('aria-expanded', 'false');
@@ -21,9 +30,9 @@ menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => 
   const icon = name => `<img src="assets/tools/runner/${name}.svg" alt="">`;
   const scenes = [
     { inApp: 'Gmail', inIcon: 'gmail', outApp: 'Gmail', outIcon: 'gmail',
-      inBody: `<div class="mail-from"><b>Sarah Patel</b><small>to estimates@</small></div><div class="mail-subject">Quote for a repaint, 3-bedroom</div><p>Hi, we'd like the walls and trim in three bedrooms repainted before the end of the month. Can you send a quote?</p>`,
-      steps: ['Read the request and the job details', 'Pull your rates from the price book', 'Draft the estimate from past jobs like it', { approve: 'Estimate ready for your approval' }, 'Send the estimate to Sarah', 'Schedule a follow-up in 3 days'],
-      outBody: `<div class="mail-from"><b>You</b><small>to Sarah Patel</small><span class="out-tag">Sent</span></div><div class="mail-subject">Your estimate: 3-bedroom repaint</div><ul class="out-lines"><li><span>Walls, 3 bedrooms</span><i></i></li><li><span>Trim and doors</span><i></i></li><li><span>Prep and materials</span><i></i></li></ul><p class="out-foot">Follow-up queued for Thursday</p>` },
+      inBody: `<div class="mail-from"><b>Dan Morris</b><small>to bids@</small></div><div class="mail-subject">Bid request: drywall and taping, 3rd floor fit-out</div><p>We're pricing the 3rd floor office fit-out at 220 King Street. Drawings and scope are attached. Bids are due Friday at noon.</p>`,
+      steps: ['Read the scope and the drawings', 'Pull your rates and crew costs', 'Draft the bid from past jobs like it', { approve: 'Bid ready for your approval' }, 'Send the bid to Dan', 'Follow up before bids close'],
+      outBody: `<div class="mail-from"><b>You</b><small>to Dan Morris</small><span class="out-tag">Sent</span></div><div class="mail-subject">Bid: drywall and taping, 3rd floor fit-out</div><ul class="out-lines"><li><span>Framing and board</span><i></i></li><li><span>Taping and finishing</span><i></i></li><li><span>Exclusions and schedule</span><i></i></li></ul><p class="out-foot">Follow-up queued for Thursday</p>` },
     { inApp: 'DocuSign', inIcon: 'docusign', outApp: 'Google Drive', outIcon: 'google-drive',
       inBody: `<div class="doc-badge">Completed</div><div class="mail-subject">Contract signed: Phase 1 site assessment</div><p>All parties have signed. The signed agreement and scope are attached.</p><div class="doc-file">Signed agreement.pdf</div>`,
       steps: ['Read the signed scope', 'Create the project and client record', 'Set up the project folders', { approve: 'Project plan ready for your approval' }, 'Add the milestones to the schedule', 'Let the team know it is ready to start'],
