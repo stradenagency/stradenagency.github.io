@@ -587,7 +587,7 @@ function renderGate() {
       <div class="form-trap" aria-hidden="true"><label for="gateWebsite">Leave this field empty</label><input id="gateWebsite" type="text" tabindex="-1" autocomplete="off"></div>
       <p class="field-error" id="gateError" role="alert"></p>
       <div class="nav-row"><button type="button" class="btn btn-text" onclick="back()">Back</button><button type="button" class="btn btn-primary" onclick="submitGate(event)">Show my full result</button></div>
-      <p class="gate-note">We'll show your full result here. Your answers stay private. See our <a href="/privacy">Privacy Policy</a>.</p>
+      <p class="gate-note">We'll show your full result here and email you a copy as a PDF. Your answers stay private. See our <a href="/privacy">Privacy Policy</a>.</p>
     </form>
   </div>`;
 }
