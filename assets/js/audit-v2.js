@@ -494,7 +494,7 @@ function renderResults() {
         <span class="res-plan-tag">A starting sketch</span>
       </div>
       <ol class="plan-steps">${steps}</ol>
-      <p class="res-plan-foot">Your real plan comes out of the Operational Leverage Audit, built around your tools and the way your team works.</p>
+      <p class="res-plan-foot">Your full Operational Leverage Plan is built around your tools and the way your team works.</p>
     </section>
 
     <section class="res-wins" aria-label="Fixes to try this week">
@@ -506,12 +506,12 @@ function renderResults() {
   </div>`;
 }
 
-// U-02 (Jamal, 7 Dec 2026): the map ends with the growth call. {function} is the function the visitor named in question 3.
+// U-02 (Jamal, 7 Dec 2026): the map ends with the growth call. HQ 652.48 (18 Dec): the headline and assessment already
+// name the drag and where it shows up, so the ending does not restate it; it reads as the Leverage Map PDF's ending does.
 function nextStepEnding(result) {
-  const area = escapeHtml(result.messiestAreaLabel);
   const retake = '<button type="button" class="results-secondary-link" onclick="restartAudit()">Retake the Leverage Map</button>';
   const book = '<a class="btn btn-cta result-cta" href="/booking" onclick="bookGrowthCall()">Book my growth call</a>';
-  return `<h3>Your map: ${area} is holding you back most.</h3><p>That's where your Operational Leverage Plan would start. Book a free 60-minute call and we'll put a real number on it and show you the first agent.</p><div class="res-next-actions">${book}${retake}</div>`;
+  return `<h3>Want a real number on it?</h3><p>On a free growth call we go through this map with you and show you the first agent working.</p><div class="res-next-actions">${book}${retake}</div>`;
 }
 
 // Hands the saved lead's booking key to /booking (HQ 652.1's handoff), then lets the link navigate in this tab.
